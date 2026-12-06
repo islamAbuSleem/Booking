@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const route = useRoute()
 const { current: user, isSignedIn, isHost, logout } = useAuth()
 
 const nav = computed(() => [
@@ -9,6 +8,19 @@ const nav = computed(() => [
   { to: '/messages', label: 'nav.messages' },
   ...(isHost.value ? [{ to: '/dashboard/host', label: 'nav.dashboard' }] : []),
 ])
+
+/**
+ * The footer links, in display order. `#` is honest for the four pages that do not
+ * exist yet: a link to `/` would pretend they do.
+ */
+const footerLinks = [
+  { label: 'footer.stays', to: '/hotels' },
+  { label: 'footer.destinations', to: '/hotels' },
+  { label: 'footer.help', to: '#' },
+  { label: 'footer.cancellation', to: '#' },
+  { label: 'footer.terms', to: '#' },
+  { label: 'footer.privacy', to: '#' },
+] as const
 
 /** `LOGOUT` is a plain function so the form never renders a real submit button. */
 async function onLogout(): Promise<void> {
@@ -96,14 +108,31 @@ async function onLogout(): Promise<void> {
       <slot />
     </main>
 
-    <footer class="bg-surface-inv text-fg-inv mt-24">
-      <div class="mx-auto max-w-[1280px] px-6 py-16">
-        <div class="font-display text-lg">
-          {{ $t('common.brand') }}
+    <footer class="border-rule border-t">
+      <nav
+        class="mx-auto max-w-[1280px] px-6 py-10"
+        :aria-label="$t('nav.menu')"
+      >
+        <ul class="grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3 lg:grid-cols-6">
+          <li
+            v-for="link in footerLinks"
+            :key="link.label"
+          >
+            <NuxtLink
+              :to="link.to"
+              class="text-fg-muted hover:text-fg font-mono text-sm underline-offset-4 hover:underline"
+            >
+              {{ $t(link.label) }}
+            </NuxtLink>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="bg-surface-alt border-rule border-t">
+        <div class="mx-auto flex max-w-[1280px] flex-wrap items-baseline gap-x-3 gap-y-1 px-6 py-6">
+          <span class="font-display text-xl">{{ $t('common.brand') }}</span>
+          <span class="text-fg-muted text-label uppercase">{{ $t('common.brandSince') }}</span>
         </div>
-        <p class="text-fg-inv mt-2 text-sm">
-          {{ $t('common.brandSince') }} · {{ route.path }}
-        </p>
       </div>
     </footer>
   </div>

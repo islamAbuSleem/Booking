@@ -32,6 +32,7 @@
   "search": {
     "destination": "Destination",
     "destinationPlaceholder": "City or property",
+    "dates": "Dates",
     "checkIn": "Check-in",
     "checkOut": "Check-out",
     "guests": "Guests",
@@ -43,15 +44,57 @@
     "freeCancellationNote": "Free cancellation on most stays · No booking fees"
   },
   "home": {
-    "eyebrow": "Curated lodgings",
-    "title": "Find a place worth staying in",
-    "subtitle": "We bypass algorithmically boosted listings in pursuit of spatial stillness, sovereign architecture, and proprietors who treat genuine hospitality as high literature.",
+    "eyebrow": "The travel guide to stay in",
+    "title": "Find a place {accent} about",
+    "titleAccent": "worth writing home",
+    "subtitle": "Hand-picked hotels, reviewed by people who actually slept there. Book direct, no hidden fees.",
+    "editorsPick": "Editor’s pick",
     "featured": "Featured stays",
     "featuredHint": "Examined for provenance, proportion, and location",
     "browseAll": "Browse all stays",
     "destinations": "Autumn escapes",
     "destinationsHint": "Regions selected for temperate light, harvested tables, and uncrowded architectural walks during the shoulder months",
-    "nights": "nights"
+    "nights": "nights",
+    "recentlyReviewedEyebrow": "Featured stays",
+    "recentlyReviewed": "Recently reviewed"
+  },
+  "trust": {
+    "bestPrice": "Best-price guarantee",
+    "freeCancellation": "Free cancellation on most stays",
+    "verifiedReviews": "Verified guest reviews",
+    "noBookingFees": "No booking fees"
+  },
+  "collections": {
+    "eyebrow": "Collections",
+    "heading": "Curated by the editors",
+    "stays": "{count} stays",
+    "winterSun": "Winter sun, quietly",
+    "dogFriendly": "Dog-friendly",
+    "cityWeekends": "City weekends"
+  },
+  "valueProps": {
+    "reviewedTitle": "Reviewed in person",
+    "reviewedBody": "Every listing has a written verdict, not a star average.",
+    "pricesTitle": "Prices that stay put",
+    "pricesBody": "The price you see includes taxes and fees.",
+    "flexibleTitle": "Flexible by default",
+    "flexibleBody": "Free cancellation on most stays."
+  },
+  "newsletter": {
+    "heading": "One good hotel, every Friday.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you{'@'}example.com",
+    "subscribe": "Subscribe",
+    "invalid": "Enter a valid email address.",
+    "thanks": "Thank you — one good hotel is on its way."
+  },
+  "footer": {
+    "stays": "Stays",
+    "destinations": "Destinations",
+    "help": "Help",
+    "cancellation": "Cancellation",
+    "terms": "Terms",
+    "privacy": "Privacy"
   },
   "hotel": {
     "perNight": "per night",
@@ -62,6 +105,8 @@
     "night": "{count} night",
     "reviews": "reviews",
     "review": "review",
+    "ratingCount": "({count})",
+    "perNightShort": "/ night",
     "amenities": "Amenities",
     "amenitiesMore": "+{count} more",
     "rooms": "Rooms",

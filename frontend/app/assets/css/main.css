@@ -14,8 +14,8 @@
  * Design tokens. Authoritative values live in context/ui-tokens.md — this is a
  * transcription of that file, not the source of truth. If they disagree, the doc wins.
  *
- * Corner radii are deliberately capped at 2px and there is no --radius-* pill token:
- * pill shapes do not exist in this system (D23).
+ * Corner radii are deliberately capped at 2px for surfaces. The one pill token exists
+ * solely for the `.btn-pill` control.
  */
 @theme {
   /* Surfaces — warm, never pure white or pure grey */
@@ -60,9 +60,13 @@
   --font-narrow: 'Archivo Narrow', 'Archivo', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  /* Shape — 2px is the maximum, everywhere */
+  /* Shape — 2px is the maximum for surfaces; the pill is only for .btn-pill */
   --radius-sm: 2px;
   --radius-md: 4px;
+  --radius-pill: 9999px;
+
+  /* Photography */
+  --gradient-photo-overlay: linear-gradient(transparent 40%, rgb(31 27 22 / 0.8));
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.2, 0, 0, 1);
@@ -159,6 +163,33 @@
 
   ::selection {
     background-color: var(--color-accent-wash);
+  }
+}
+
+/*
+ * Component utilities. Both read from @theme tokens only — no literal colour here.
+ */
+@layer components {
+  /* Small uppercase kicker above a heading. */
+  .eyebrow {
+    font-family: var(--font-narrow);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  /* The one pill-shaped control. */
+  .btn-pill {
+    padding: 12px 26px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  .btn-pill:hover {
+    background-color: var(--color-accent-hover);
   }
 }
 
