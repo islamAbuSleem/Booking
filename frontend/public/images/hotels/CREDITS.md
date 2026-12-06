@@ -38,3 +38,14 @@ All images were cropped to 1600×1067 (3:2) and re-encoded as progressive JPEGs.
 | miradouro-3.jpg | Federico Respini | https://unsplash.com/photos/czDGCIBS8WU |
 | rooms-1.jpg | Andrea Davis | https://unsplash.com/photos/cOkaJyN2d74 |
 | rooms-2.jpg | Annie Spratt | https://unsplash.com/photos/4Wlp6m8hroE |
+
+## Home page tiles (frontend/public/images/home/)
+
+Photos from Unsplash, used under the Unsplash License (https://unsplash.com/license)
+
+| File | Photographer | Source |
+| --- | --- | --- |
+| winter-sun.jpg | Lucas Hemingway | https://unsplash.com/photos/lor9tSAtTSw |
+| old-town.jpg | Héctor J. Rivas | https://unsplash.com/photos/akKEiZajvt4 |
+| city-weekends.jpg | Deyan Sight | https://unsplash.com/photos/UUGBEU6hjX0 |
+| berlin-autumn.jpg | Birk Enwald | https://unsplash.com/photos/Dho7QpelXW8 |

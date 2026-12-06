@@ -2,6 +2,7 @@
 import { HOTELS } from '~/utils/mock'
 import { fetchHotels, isApiFailure } from '~/utils/api'
 import type { ApiHotelCard } from '~/utils/api'
+import { DESTINATION_IMAGES } from '~/utils/destinationImages'
 import { mockHotelToCard } from '~/utils/hotelAdapters'
 
 const requestUrl = useRequestURL()
@@ -43,17 +44,38 @@ const { data: cards } = await useAsyncData<ApiHotelCard[]>(
 
 const featured = computed(() => (cards.value ?? []).slice(0, 3))
 
-/** Unequal on purpose. A 1:1:1 strip is the generic look this system is arguing with. */
+/** The cities the autumn strip leads with, when a published stay exists for them. */
+const DESTINATION_LEADS = ['Berlin', 'Copenhagen', 'Lisbon'] as const
+
+/**
+ * Unequal on purpose. A 1:1:1 strip is the generic look this system is arguing
+ * with. The lead cities come first; the rest fill in first-seen city order.
+ */
 const destinations = computed(() => {
+  const available = cards.value ?? []
+  const byCity = new Map(available.map(card => [card.city, card]))
+  const picked: ApiHotelCard[] = []
   const seen = new Set<string>()
-  const picks: ApiHotelCard[] = []
-  for (const card of cards.value ?? []) {
+
+  for (const city of DESTINATION_LEADS) {
+    const card = byCity.get(city)
+    if (!card) continue
+    picked.push(card)
+    seen.add(city)
+  }
+
+  for (const card of available) {
+    if (picked.length >= 3) break
     if (seen.has(card.city)) continue
     seen.add(card.city)
-    picks.push(card)
-    if (picks.length >= 3) break
+    picked.push(card)
   }
-  return picks
+
+  return picked.map(hotel => ({
+    hotel,
+    image: DESTINATION_IMAGES[hotel.city]?.image ?? hotel.coverImage?.url ?? null,
+    alt: DESTINATION_IMAGES[hotel.city]?.alt ?? `${hotel.city}, ${hotel.country}`,
+  }))
 })
 
 const heroImage = computed(() => featured.value[0]?.coverImage ?? null)
@@ -68,19 +90,29 @@ const trustItems = [
 ] as const
 
 /**
- * Three editorial collections, hardcoded until the API models them. The photography
- * borrows the first featured stays so the tiles are never empty.
+ * Three editorial collections, hardcoded until the API models them. Each tile
+ * carries its own hosted photo so the label and the image agree.
  */
-const collections = computed(() =>
-  ([
-    { key: 'winterSun', stays: 12 },
-    { key: 'dogFriendly', stays: 12 },
-    { key: 'cityWeekends', stays: 12 },
-  ] as const).map((collection, index) => ({
-    ...collection,
-    image: cards.value?.[index]?.coverImage ?? null,
-  })),
-)
+const collections = [
+  {
+    key: 'winterSun',
+    stays: 12,
+    image: '/images/home/winter-sun.jpg',
+    alt: 'Arcaded courtyard with palm trees under a clear sky',
+  },
+  {
+    key: 'oldTown',
+    stays: 12,
+    image: '/images/home/old-town.jpg',
+    alt: 'Narrow stone alley with potted plants and shuttered windows',
+  },
+  {
+    key: 'cityWeekends',
+    stays: 12,
+    image: '/images/home/city-weekends.jpg',
+    alt: 'Rooftops and apartment blocks on a clear day',
+  },
+] as const
 
 /**
  * The four most-reviewed stays, standing in for "recently" until the API carries review
@@ -211,19 +243,14 @@ function subscribe(): void {
           class="relative block h-[340px] overflow-hidden"
         >
           <img
-            v-if="collection.image"
-            :src="collection.image.url"
-            alt=""
-            :width="collection.image.width"
-            :height="collection.image.height"
+            :src="collection.image"
+            :alt="collection.alt"
+            width="1600"
+            height="1067"
             loading="lazy"
             decoding="async"
             class="h-full w-full object-cover"
           >
-          <div
-            v-else
-            class="bg-surface-alt h-full w-full"
-          />
 
           <div
             class="absolute inset-0"
@@ -272,26 +299,26 @@ function subscribe(): void {
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-5">
         <NuxtLink
-          v-for="(hotel, index) in destinations"
-          :key="hotel.id"
-          :to="`/hotels?city=${encodeURIComponent(hotel.city)}`"
+          v-for="(destination, index) in destinations"
+          :key="destination.hotel.id"
+          :to="`/hotels?city=${encodeURIComponent(destination.hotel.city)}`"
           class="group relative block h-[340px] overflow-hidden"
           :class="index === 0 ? 'md:col-span-3' : 'md:col-span-1'"
         >
           <img
-            v-if="hotel.coverImage"
-            :src="hotel.coverImage.url"
-            :alt="`${hotel.city}, ${hotel.country}`"
-            :width="hotel.coverImage.width"
-            :height="hotel.coverImage.height"
+            v-if="destination.image"
+            :src="destination.image"
+            :alt="destination.alt"
+            width="1600"
+            height="1067"
             loading="lazy"
             decoding="async"
             class="absolute inset-0 h-full w-full object-cover"
           >
           <div class="absolute inset-0 bg-surface-inv/75" />
           <div class="absolute right-0 bottom-0 left-0 p-5 text-white">
-            <p class="text-label uppercase">{{ hotel.country }}</p>
-            <p class="font-display mt-1 text-2xl">{{ hotel.city }}</p>
+            <p class="text-label uppercase">{{ destination.hotel.country }}</p>
+            <p class="font-display mt-1 text-2xl">{{ destination.hotel.city }}</p>
           </div>
         </NuxtLink>
       </div>
