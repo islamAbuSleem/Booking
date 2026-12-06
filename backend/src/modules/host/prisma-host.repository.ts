@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { hotelIdOrSlugWhere } from '../../prisma/hotel-lookup.js';
 import { buildOverlappingBookingsWhere } from '../../prisma/prisma-availability.repository.js';
 import {
   type CreateBlackoutData,
@@ -189,7 +190,7 @@ export class PrismaHostRepository implements HostRepository {
 
   async findByIdAndHost(id: string, hostId: string): Promise<HostHotelDetail | null> {
     const row = await this.prisma.hotel.findFirst({
-      where: { OR: [{ id }, { slug: id }], hostId },
+      where: { ...hotelIdOrSlugWhere(id), hostId },
       select: HOTEL_DETAIL_SELECT,
     });
 
