@@ -91,6 +91,31 @@ const recentlyReviewed = computed(() =>
     .sort((a, b) => b.rating.totalReviews - a.rating.totalReviews)
     .slice(0, 4),
 )
+
+/** The three claims below the stays, in display order. */
+const valueProps = [
+  { index: '01', title: 'valueProps.reviewedTitle', body: 'valueProps.reviewedBody' },
+  { index: '02', title: 'valueProps.pricesTitle', body: 'valueProps.pricesBody' },
+  { index: '03', title: 'valueProps.flexibleTitle', body: 'valueProps.flexibleBody' },
+] as const
+
+const newsletterEmail = ref('')
+const newsletterError = ref(false)
+const subscribed = ref(false)
+
+/**
+ * Front-end only for now: nothing is sent anywhere. `type="email"` is a hint, not a
+ * check, so the same rule is applied here before acknowledging.
+ */
+function subscribe(): void {
+  const email = newsletterEmail.value.trim()
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    newsletterError.value = true
+    return
+  }
+  newsletterError.value = false
+  subscribed.value = true
+}
 </script>
 
 <template>
@@ -296,6 +321,88 @@ const recentlyReviewed = computed(() =>
             <p class="font-display mt-1 text-2xl">{{ hotel.city }}</p>
           </div>
         </NuxtLink>
+      </div>
+    </section>
+
+    <!-- Value props: three claims divided by hairlines, not boxed as cards. -->
+    <section class="mx-auto max-w-[1280px] px-6 pb-24">
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div
+          v-for="(item, index) in valueProps"
+          :key="item.index"
+          class="py-6 md:py-0 md:pr-8"
+          :class="index > 0 ? 'border-rule border-t md:border-t-0 md:border-l md:pl-8' : ''"
+        >
+          <p class="font-mono text-fg-muted text-xs">
+            {{ item.index }}
+          </p>
+          <h3 class="font-display mt-3 text-[22px] leading-snug">
+            {{ $t(item.title) }}
+          </h3>
+          <p class="text-fg-muted mt-2 text-sm">
+            {{ $t(item.body) }}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter: dark ink band. Front-end only, no request is made. -->
+    <section class="bg-surface-inv text-fg-inv">
+      <div class="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 px-6 py-16 lg:grid-cols-2 lg:items-end lg:py-20">
+        <h2 class="font-display text-display-l">
+          {{ $t('newsletter.heading') }}
+        </h2>
+
+        <form
+          v-if="!subscribed"
+          class="flex flex-col gap-3"
+          novalidate
+          @submit.prevent="subscribe"
+        >
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div class="flex-1">
+              <label
+                for="newsletter-email"
+                class="text-label text-fg-muted uppercase"
+              >
+                {{ $t('newsletter.emailLabel') }}
+              </label>
+              <input
+                id="newsletter-email"
+                v-model="newsletterEmail"
+                type="email"
+                :placeholder="$t('newsletter.emailPlaceholder')"
+                :aria-invalid="newsletterError"
+                :aria-describedby="newsletterError ? 'newsletter-error' : undefined"
+                class="text-fg-inv placeholder:text-fg-subtle mt-2 w-full border-b bg-transparent pb-2 text-sm focus:outline-none"
+                :class="newsletterError ? 'border-danger' : 'border-rule focus:border-fg-inv'"
+              >
+            </div>
+            <button
+              type="submit"
+              class="btn-pill shrink-0 text-sm font-medium"
+            >
+              {{ $t('newsletter.subscribe') }}
+            </button>
+          </div>
+
+          <p
+            v-if="newsletterError"
+            id="newsletter-error"
+            role="alert"
+            class="text-danger-wash text-sm"
+          >
+            {{ $t('newsletter.invalid') }}
+          </p>
+        </form>
+
+        <p
+          v-else
+          role="status"
+          class="text-fg-inv"
+        >
+          {{ $t('newsletter.thanks') }}
+        </p>
       </div>
     </section>
   </div>

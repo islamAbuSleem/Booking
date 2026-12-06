@@ -72,6 +72,30 @@
     "dogFriendly": "Dog-friendly",
     "cityWeekends": "City weekends"
   },
+  "valueProps": {
+    "reviewedTitle": "Reviewed in person",
+    "reviewedBody": "Every listing has a written verdict, not a star average.",
+    "pricesTitle": "Prices that stay put",
+    "pricesBody": "The price you see includes taxes and fees.",
+    "flexibleTitle": "Flexible by default",
+    "flexibleBody": "Free cancellation on most stays."
+  },
+  "newsletter": {
+    "heading": "One good hotel, every Friday.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you{'@'}example.com",
+    "subscribe": "Subscribe",
+    "invalid": "Enter a valid email address.",
+    "thanks": "Thank you — one good hotel is on its way."
+  },
+  "footer": {
+    "stays": "Stays",
+    "destinations": "Destinations",
+    "help": "Help",
+    "cancellation": "Cancellation",
+    "terms": "Terms",
+    "privacy": "Privacy"
+  },
   "hotel": {
     "perNight": "per night",
     "from": "from",
