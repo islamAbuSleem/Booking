@@ -61,7 +61,7 @@ const submit = async (): Promise<void> => {
 
 <template>
   <form
-    class="border-rule bg-surface rounded-pill border px-6 py-5 sm:px-3 sm:py-3 sm:pl-7"
+    class="border-rule bg-surface rounded-md border px-6 py-5 md:rounded-pill sm:px-3 sm:py-3 sm:pl-7"
     novalidate
     @submit.prevent="submit"
   >
@@ -82,7 +82,7 @@ const submit = async (): Promise<void> => {
         >
       </div>
 
-      <div class="flex min-w-0 flex-[1.4] flex-col gap-1 sm:border-rule sm:border-l sm:px-5">
+      <div class="flex min-w-0 flex-[1.6] flex-col gap-1 sm:min-w-[280px] sm:border-rule sm:border-l sm:px-5">
         <span
           id="search-dates-label"
           class="text-fg-muted text-label uppercase"
@@ -100,7 +100,7 @@ const submit = async (): Promise<void> => {
             type="date"
             :min="today"
             :aria-label="$t('search.checkIn')"
-            class="text-fg min-w-0 flex-1 bg-transparent text-sm focus:outline-none"
+            class="text-fg min-w-[7.5rem] flex-1 bg-transparent text-sm focus:outline-none"
           >
           <span
             aria-hidden="true"
@@ -115,12 +115,12 @@ const submit = async (): Promise<void> => {
             :aria-label="$t('search.checkOut')"
             :aria-invalid="Boolean(rangeError)"
             :aria-describedby="rangeError ? 'search-range-error' : undefined"
-            class="text-fg min-w-0 flex-1 bg-transparent text-sm focus:outline-none disabled:opacity-50"
+            class="text-fg min-w-[7.5rem] flex-1 bg-transparent text-sm focus:outline-none disabled:opacity-50"
           >
         </div>
       </div>
 
-      <div class="flex flex-col gap-1 sm:min-w-[168px] sm:border-rule sm:border-l sm:px-5">
+      <div class="flex flex-col gap-1 sm:min-w-[140px] sm:border-rule sm:border-l sm:px-5">
         <span
           id="search-guests-label"
           class="text-fg-muted text-label uppercase"

@@ -261,33 +261,6 @@ function subscribe(): void {
     </section>
 
     <section class="mx-auto max-w-[1280px] px-6 pb-24">
-      <div class="border-rule mb-8 flex items-end justify-between gap-6 border-b pb-4">
-        <div>
-          <h2 class="font-display text-display-l">
-            {{ $t('home.featured') }}
-          </h2>
-          <p class="text-fg-muted mt-2 text-sm">
-            {{ $t('home.featuredHint') }}
-          </p>
-        </div>
-        <NuxtLink
-          to="/hotels"
-          class="text-link shrink-0 text-sm underline-offset-4 hover:underline"
-        >
-          {{ $t('home.browseAll') }}
-        </NuxtLink>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <HotelCard
-          v-for="hotel in featured"
-          :key="hotel.id"
-          :hotel="hotel"
-        />
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-[1280px] px-6 pb-24">
       <div class="mb-8">
         <h2 class="font-display text-display-l">
           {{ $t('home.destinations') }}
@@ -302,7 +275,7 @@ function subscribe(): void {
           v-for="(hotel, index) in destinations"
           :key="hotel.id"
           :to="`/hotels?city=${encodeURIComponent(hotel.city)}`"
-          class="group relative block overflow-hidden"
+          class="group relative block h-[340px] overflow-hidden"
           :class="index === 0 ? 'md:col-span-3' : 'md:col-span-1'"
         >
           <img
@@ -313,7 +286,7 @@ function subscribe(): void {
             :height="hotel.coverImage.height"
             loading="lazy"
             decoding="async"
-            class="aspect-[4/3] w-full object-cover"
+            class="absolute inset-0 h-full w-full object-cover"
           >
           <div class="absolute inset-0 bg-surface-inv/75" />
           <div class="absolute right-0 bottom-0 left-0 p-5 text-white">
