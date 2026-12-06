@@ -24,7 +24,7 @@
   "vars": {
     "NUXT_PUBLIC_SITE_URL": "https://booking.islamabusleem.workers.dev",
     "NUXT_PUBLIC_API_BASE": "https://booking-api-3n4i.onrender.com",
-    "NUXT_API_BASE_URL": "https://booking-api.onrender.com/api",
+    "NUXT_API_BASE_URL": "https://booking-api-3n4i.onrender.com",
     "NUXT_PUBLIC_OAUTH_REDIRECT_BASE": "https://booking.islamabusleem.workers.dev"
   },
   "observability": {
