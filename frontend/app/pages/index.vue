@@ -62,19 +62,25 @@ const heroAlt = computed(() => heroImage.value?.altText ?? featured.value[0]?.na
 
 <template>
   <div>
-    <!-- Asymmetric 5/7 hero. Text never centred; the image bleeds past the grid edge. -->
-    <section class="mx-auto max-w-[1280px] px-6 pt-16 pb-20 lg:pt-24 lg:pb-28">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-        <div class="lg:col-span-5">
-          <p class="text-accent-bright text-label uppercase">
+    <!-- Two-column split: the rule between the columns is the only divider. -->
+    <section class="mx-auto max-w-[1280px] px-6 pt-12 pb-20 lg:pt-16 lg:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="order-last flex flex-col justify-center py-10 lg:order-none lg:col-span-7 lg:py-0 lg:pr-10">
+          <p class="eyebrow">
             {{ $t('home.eyebrow') }}
           </p>
 
-          <h1 class="font-display mt-4 text-[3.5rem] leading-[0.95] tracking-[-0.02em]">
-            {{ $t('home.title') }}
-          </h1>
+          <i18n-t
+            keypath="home.title"
+            tag="h1"
+            class="font-display mt-5 text-[clamp(4rem,6vw,4.75rem)] leading-[1.02] font-light tracking-[-0.02em]"
+          >
+            <template #accent>
+              <em class="text-accent italic">{{ $t('home.titleAccent') }}</em>
+            </template>
+          </i18n-t>
 
-          <p class="prose-70 text-fg-muted mt-6 text-lg">
+          <p class="text-fg-muted mt-6 max-w-[52ch] text-[18px] leading-relaxed">
             {{ $t('home.subtitle') }}
           </p>
 
@@ -84,10 +90,10 @@ const heroAlt = computed(() => heroImage.value?.altText ?? featured.value[0]?.na
           </div>
         </div>
 
-        <div class="lg:col-span-7 lg:pl-6">
+        <div class="order-first lg:order-none lg:col-span-5 lg:border-l lg:border-rule lg:pl-10">
           <figure
             v-if="heroImage"
-            class="relative"
+            class="relative aspect-[4/3] lg:aspect-auto lg:h-full"
           >
             <img
               :src="heroImage.url"
@@ -96,15 +102,22 @@ const heroAlt = computed(() => heroImage.value?.altText ?? featured.value[0]?.na
               :height="heroImage.height"
               fetchpriority="high"
               decoding="async"
-              class="aspect-[16/9] w-full object-cover"
+              class="h-full w-full object-cover"
             >
-            <div class="absolute inset-0 bg-surface-inv/60" />
-            <figcaption
-              class="absolute right-3 bottom-3 left-3 text-sm text-white"
-            >
-              {{ heroAlt }}
+            <figcaption class="bg-surface border-rule absolute bottom-4 left-4 max-w-[260px] border p-4">
+              <p class="text-fg-muted text-label uppercase">
+                {{ $t('home.editorsPick') }}
+              </p>
+              <p class="font-display mt-1 text-lg leading-snug">
+                {{ featured[0]?.name }}
+              </p>
             </figcaption>
           </figure>
+          <div
+            v-else
+            class="bg-surface-alt aspect-[4/3] lg:aspect-auto lg:h-full"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </section>
