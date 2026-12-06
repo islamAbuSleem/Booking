@@ -58,6 +58,29 @@ const destinations = computed(() => {
 
 const heroImage = computed(() => featured.value[0]?.coverImage ?? null)
 const heroAlt = computed(() => heroImage.value?.altText ?? featured.value[0]?.name ?? '')
+
+/** Trust strip copy keys, in display order. */
+const trustItems = [
+  'bestPrice',
+  'freeCancellation',
+  'verifiedReviews',
+  'noBookingFees',
+] as const
+
+/**
+ * Three editorial collections, hardcoded until the API models them. The photography
+ * borrows the first featured stays so the tiles are never empty.
+ */
+const collections = computed(() =>
+  ([
+    { key: 'winterSun', stays: 12 },
+    { key: 'dogFriendly', stays: 12 },
+    { key: 'cityWeekends', stays: 12 },
+  ] as const).map((collection, index) => ({
+    ...collection,
+    image: cards.value?.[index]?.coverImage ?? null,
+  })),
+)
 </script>
 
 <template>
@@ -119,6 +142,68 @@ const heroAlt = computed(() => heroImage.value?.altText ?? featured.value[0]?.na
             aria-hidden="true"
           />
         </div>
+      </div>
+    </section>
+
+    <!-- Trust strip: the four claims in one line, ruled top and bottom. -->
+    <section class="bg-surface border-rule border-y">
+      <ul
+        class="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-8 gap-y-2 px-6 py-4 sm:justify-between"
+      >
+        <li
+          v-for="item in trustItems"
+          :key="item"
+          class="font-narrow text-label text-fg-muted uppercase"
+        >
+          {{ $t(`trust.${item}`) }}
+        </li>
+      </ul>
+    </section>
+
+    <section class="mx-auto max-w-[1280px] px-6 py-20 lg:py-24">
+      <p class="eyebrow">
+        {{ $t('collections.eyebrow') }}
+      </p>
+      <h2 class="font-display text-display-l mt-3">
+        {{ $t('collections.heading') }}
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <NuxtLink
+          v-for="collection in collections"
+          :key="collection.key"
+          to="/hotels"
+          class="relative block h-[340px] overflow-hidden"
+        >
+          <img
+            v-if="collection.image"
+            :src="collection.image.url"
+            alt=""
+            :width="collection.image.width"
+            :height="collection.image.height"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
+          >
+          <div
+            v-else
+            class="bg-surface-alt h-full w-full"
+          />
+
+          <div
+            class="absolute inset-0"
+            style="background-image: var(--gradient-photo-overlay)"
+          />
+
+          <div class="absolute right-0 bottom-0 left-0 p-5">
+            <p class="font-mono text-fg-inv text-xs tracking-[0.04em] uppercase">
+              {{ $t('collections.stays', { count: collection.stays }) }}
+            </p>
+            <p class="font-display text-fg-inv mt-1 text-[28px] leading-tight">
+              {{ $t(`collections.${collection.key}`) }}
+            </p>
+          </div>
+        </NuxtLink>
       </div>
     </section>
 

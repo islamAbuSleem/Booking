@@ -56,6 +56,20 @@
     "destinationsHint": "Regions selected for temperate light, harvested tables, and uncrowded architectural walks during the shoulder months",
     "nights": "nights"
   },
+  "trust": {
+    "bestPrice": "Best-price guarantee",
+    "freeCancellation": "Free cancellation on most stays",
+    "verifiedReviews": "Verified guest reviews",
+    "noBookingFees": "No booking fees"
+  },
+  "collections": {
+    "eyebrow": "Collections",
+    "heading": "Curated by the editors",
+    "stays": "{count} stays",
+    "winterSun": "Winter sun, quietly",
+    "dogFriendly": "Dog-friendly",
+    "cityWeekends": "City weekends"
+  },
   "hotel": {
     "perNight": "per night",
     "from": "from",
