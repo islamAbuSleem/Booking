@@ -152,15 +152,14 @@ are the fastest way back to generic.
 |---|---|---|
 | `r-sm` | 2px | **the default** — inputs, buttons, status badges, checkboxes, chips |
 | `r-md` | 4px | dropdowns and popovers only |
+| `r-pill` | 9999px | `.btn-pill` only — nothing else |
 | `r-none` | 0 | cards, images, panels, sections, tables, modals, drawers |
 
-**There is no `r-full` token. Pill shapes do not exist in this system.** This supersedes
-the earlier draft of this file, which allowed `r-full` for status badges. Two Stitch
-themes disagreed about it and the renders disagreed with both; the renders came out
-square, and square is right — the tinted wash plus the label text already carry the
-status, and a pill adds a soft organic shape that fights the hairline grid. Status
-badges are `r-sm`. If a design calls for a pill, that is a signal the element is doing
-the wrong job, not that it needs more radius.
+**The pill is the one exception, and only for `.btn-pill`.** `r-pill` exists solely for
+that control. Status badges stay `r-sm`: the tinted wash plus the label text already carry
+the status, and a pill adds a soft organic shape that fights the hairline grid. If a
+design calls for a pill anywhere else, that is a signal the element is doing the wrong
+job, not that it needs more radius.
 
 - Cards and images are **square-cornered**. Shadows are near-absent; separation comes from
   `--color-rule` hairlines and whitespace.
@@ -168,6 +167,16 @@ the wrong job, not that it needs more radius.
 - Content max width 1280px, prose max 68ch, sidebar 320px.
 - One `shadow` token, for overlays only (modal, dropdown, sticky bar):
   `0 8px 24px rgb(31 27 22 / 0.10)`. Nothing else gets a shadow.
+
+### Component utilities
+
+Two utility classes in `main.css` use the tokens above; they are the only place the pill
+radius is allowed.
+
+| Class | Definition |
+|---|---|
+| `.eyebrow` | Archivo Narrow, 12px, weight 600, uppercase, `0.08em` tracking, `--color-accent`. The kicker above a heading. |
+| `.btn-pill` | `--color-accent` fill, `--color-surface` text, `--radius-pill`, `26px` / `12px` padding, `--color-accent-hover` on hover. |
 
 ## Data tables
 Dashboards and trip lists. The Gazette renders proved the direction but also that a table
@@ -227,6 +236,9 @@ space inside the price element — `/night` is a separate element.
 - `prefers-reduced-motion: reduce` collapses all durations to 0ms. No exceptions.
 
 ## Images
+- The photo overlay is a token: `--gradient-photo-overlay:
+  linear-gradient(transparent 40%, rgb(31 27 22 / 0.8))`. Use it over photography that
+  carries text, never a hand-written gradient.
 - Fixed crop ratios everywhere, so a grid never jitters: **3:2** cards, **16:9** hero,
   **4:3** gallery, **1:1** avatar.
 - Every `<img>` declares `width` and `height` — CLS budget is 0.1 and this is most of it.
