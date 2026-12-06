@@ -9,6 +9,7 @@ import {
   type ReviewsRepository,
 } from './reviews.repository.js';
 import { PrismaService } from './prisma.service.js';
+import { hotelIdOrSlugWhere } from './hotel-lookup.js';
 
 const REVIEW_SELECT = {
   id: true,
@@ -41,7 +42,7 @@ export class PrismaReviewsRepository implements ReviewsRepository {
 
   async resolveHotelId(idOrSlug: string): Promise<string | null> {
     const row = await this.prisma.hotel.findFirst({
-      where: { OR: [{ id: idOrSlug }, { slug: idOrSlug }] },
+      where: hotelIdOrSlugWhere(idOrSlug),
       select: { id: true },
     });
     return row?.id ?? null;

@@ -11,6 +11,7 @@ import {
   type RatingSummary,
 } from './hotels.repository.js';
 import { PrismaService } from './prisma.service.js';
+import { hotelIdOrSlugWhere } from './hotel-lookup.js';
 
 /** The columns a hotel card needs. Nothing else is read on a list endpoint. */
 const CARD_SELECT = {
@@ -207,7 +208,7 @@ export class PrismaHotelsRepository implements HotelsRepository {
 
   async findById(id: string, currency: string): Promise<HotelDetail | null> {
     const row = await this.prisma.hotel.findFirst({
-      where: { OR: [{ id }, { slug: id }] },
+      where: hotelIdOrSlugWhere(id),
       select: DETAIL_SELECT,
     });
     if (!row) return null;
