@@ -2,6 +2,11 @@ import 'dotenv/config';
 import { Logger } from '@nestjs/common';
 import { PrismaNeon } from '@prisma/adapter-neon';
 import { PrismaClient, type UserRole } from '../src/generated/prisma/client.js';
+import {
+  HOTEL_IMAGES,
+  hotelImagePlan,
+  seedImageUrl,
+} from './seed-images.data.js';
 
 /**
  * T12 seed. Idempotent and re-runnable: every write is an `upsert` on a natural key, or
@@ -31,7 +36,9 @@ const CURRENCY = 'USD';
 type ImageAspect = '3:2' | '4:3' | '16:9' | '1:1';
 
 const ASPECT_SIZES: Record<ImageAspect, [number, number]> = {
-  '3:2': [800, 533],
+  // The hosted hotel photos are 1600x1067; picsum sizes only matter for the two
+  // hotels still on placeholders, none of which uses 3:2.
+  '3:2': [1600, 1067],
   '4:3': [800, 600],
   '16:9': [1200, 675],
   '1:1': [400, 400],
@@ -907,28 +914,71 @@ async function main(): Promise<void> {
         });
       }
 
-      for (const [index, image] of hotel.images.entries()) {
-        const [width, height] = ASPECT_SIZES[image.aspect];
-        const roomId = image.roomKey
-          ? roomIds.get(`${hotel.slug}/${image.roomKey}`)
-          : undefined;
-        const data = {
-          hotelId,
-          roomId: roomId ?? null,
-          url: imageUrl(image.seed, image.aspect),
-          publicId: `booking/hotels/${image.seed}`,
-          altText: image.alt,
-          aspect: image.aspect,
-          width,
-          height,
-          sortOrder: index,
-          isCover: index === 0,
-        };
-        await prisma.hotelImage.upsert({
-          where: { hotelId_url: { hotelId, url: data.url } },
-          create: data,
-          update: data,
+      if (HOTEL_IMAGES[hotel.slug]) {
+        // Hosted photography. Placeholder and previously hosted rows point at nothing,
+        // so replacing this hotel's set outright keeps a re-run clean.
+        await prisma.hotelImage.deleteMany({
+          where: {
+            hotelId,
+            OR: [
+              { url: { startsWith: 'https://picsum.photos/' } },
+              { url: { startsWith: seedImageUrl('') } },
+            ],
+          },
         });
+
+        const plan = hotelImagePlan(hotel.slug, hotel.rooms.length);
+        for (const [index, image] of plan.entries()) {
+          const room =
+            image.roomIndex === undefined
+              ? undefined
+              : hotel.rooms[image.roomIndex];
+          const roomId = room
+            ? roomIds.get(`${hotel.slug}/${room.key}`)
+            : undefined;
+          const url = seedImageUrl(image.file);
+          const data = {
+            hotelId,
+            roomId: roomId ?? null,
+            url,
+            publicId: `booking/hotels/${image.file.replace(/\.jpg$/, '')}`,
+            altText: image.alt,
+            aspect: '3:2' as ImageAspect,
+            width: 1600,
+            height: 1067,
+            sortOrder: index,
+            isCover: index === 0,
+          };
+          await prisma.hotelImage.upsert({
+            where: { hotelId_url: { hotelId, url } },
+            create: data,
+            update: data,
+          });
+        }
+      } else {
+        for (const [index, image] of hotel.images.entries()) {
+          const [width, height] = ASPECT_SIZES[image.aspect];
+          const roomId = image.roomKey
+            ? roomIds.get(`${hotel.slug}/${image.roomKey}`)
+            : undefined;
+          const data = {
+            hotelId,
+            roomId: roomId ?? null,
+            url: imageUrl(image.seed, image.aspect),
+            publicId: `booking/hotels/${image.seed}`,
+            altText: image.alt,
+            aspect: image.aspect,
+            width,
+            height,
+            sortOrder: index,
+            isCover: index === 0,
+          };
+          await prisma.hotelImage.upsert({
+            where: { hotelId_url: { hotelId, url: data.url } },
+            create: data,
+            update: data,
+          });
+        }
       }
     }
     logger.log(
