@@ -315,7 +315,7 @@ function subscribe(): void {
             decoding="async"
             class="absolute inset-0 h-full w-full object-cover"
           >
-          <div class="absolute inset-0 bg-surface-inv/75" />
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-inv/80 via-surface-inv/20 to-transparent" />
           <div class="absolute right-0 bottom-0 left-0 p-5 text-white">
             <p class="text-label uppercase">{{ destination.hotel.country }}</p>
             <p class="font-display mt-1 text-2xl">{{ destination.hotel.city }}</p>
