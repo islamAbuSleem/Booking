@@ -75,3 +75,16 @@ npm --prefix backend run test:cov         # coverage
 tests, services are the only place that touches `PrismaService`, and every thrown error
 is an `HttpException` translated into the `{ success, error }` envelope by
 `AllExceptionsFilter`.
+
+## Keepalive
+
+The production API runs on Render's free plan, which sleeps after 15 minutes idle and
+takes about 50 seconds to wake. `.github/workflows/keepalive.yml` requests
+`https://booking-api-3n4i.onrender.com/api/health` every 10 minutes to keep it awake.
+See `context/deploy.md` for the rest of the deploy runbook.
+
+- GitHub may delay scheduled runs by a few minutes.
+- GitHub disables scheduled workflows after 60 days without repository activity.
+  Re-enable it in the Actions tab, or run the workflow by hand.
+- Delete the workflow if the API moves to a paid instance that does not sleep.
+- Update `URL` in the workflow if the Render URL changes.
