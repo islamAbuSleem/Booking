@@ -134,7 +134,7 @@ function onDrawerKeydown(event: KeyboardEvent): void {
           <template v-if="isSignedIn">
             <NuxtLink
               to="/dashboard/host/new"
-              class="text-link text-sm underline-offset-4 hover:underline"
+              class="text-link hidden text-sm underline-offset-4 hover:underline md:inline"
             >
               {{ $t('nav.listYourProperty') }}
             </NuxtLink>
@@ -152,7 +152,7 @@ function onDrawerKeydown(event: KeyboardEvent): void {
           <template v-else>
             <NuxtLink
               to="/dashboard/host/new"
-              class="text-link text-sm underline-offset-4 hover:underline"
+              class="text-link hidden text-sm underline-offset-4 hover:underline md:inline"
             >
               {{ $t('nav.listYourProperty') }}
             </NuxtLink>
@@ -223,6 +223,14 @@ function onDrawerKeydown(event: KeyboardEvent): void {
             @click="closeDrawer"
           >
             {{ $t(item.label) }}
+          </NuxtLink>
+
+          <NuxtLink
+            to="/dashboard/host/new"
+            class="text-link mt-6 text-sm underline-offset-4 hover:underline"
+            @click="closeDrawer"
+          >
+            {{ $t('nav.listYourProperty') }}
           </NuxtLink>
         </nav>
       </div>
