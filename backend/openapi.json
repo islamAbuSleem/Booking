@@ -4162,7 +4162,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "Zero today; T20/T26 set the real fee schedule."
+            "description": "The 10% service fee on the stay, in integer cents."
           },
           "totalCents": {
             "type": "integer",
@@ -4420,7 +4420,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "Zero today; T20/T26 set the real fee schedule."
+            "description": "The 10% service fee on the stay, in integer cents."
           },
           "totalCents": {
             "type": "integer",

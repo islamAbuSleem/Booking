@@ -173,7 +173,7 @@ const quoteNightSchema = z.object({
 const quoteDataSchema = z.object({
   nights: z.int().describe('`checkOut - checkIn` in whole days.'),
   subtotalCents: z.int(),
-  feesCents: z.int().describe('Zero today; T20/T26 set the real fee schedule.'),
+  feesCents: z.int().describe('The 10% service fee on the stay, in integer cents.'),
   totalCents: z.int().describe('Always `subtotalCents + feesCents`.'),
   currency: z.string().describe('ISO 4217 code the room is priced in.'),
   breakdown: z.array(quoteNightSchema),

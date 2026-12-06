@@ -14,7 +14,7 @@ import {
   type BookingRepository,
   type BookingStatus,
 } from '../../prisma/bookings.repository.js';
-import { QUOTE_FEES_CENTS, stayNights } from './availability.service.js';
+import { quoteFeesCents, stayNights } from './availability.service.js';
 import { BookingsService } from './bookings.service.js';
 import { createBookingSchema, type CreateBooking } from './dto/booking.dto.js';
 
@@ -247,8 +247,8 @@ describe('BookingsService.create', () => {
     expect(dto.checkOut).toBe('2026-06-04');
     expect(dto.nights).toBe(3);
     expect(dto.subtotalCents).toBe(60_000);
-    expect(dto.feesCents).toBe(QUOTE_FEES_CENTS);
-    expect(dto.totalCents).toBe(60_000 + QUOTE_FEES_CENTS);
+    expect(dto.feesCents).toBe(6_000);
+    expect(dto.totalCents).toBe(66_000);
     expect(dto.currency).toBe('USD');
     expect(dto.guestsCount).toBe(2);
     expect(dto.reference).toMatch(/^GB-\d{4}$/);
@@ -277,10 +277,10 @@ describe('BookingsService.create', () => {
     expect('subtotalCents' in body).toBe(false);
     expect('totalCents' in body).toBe(false);
     expect(dto.subtotalCents).toBe(60_000);
-    expect(dto.totalCents).toBe(60_000 + QUOTE_FEES_CENTS);
+    expect(dto.totalCents).toBe(60_000 + quoteFeesCents(60_000));
     // And the write carries the server numbers, not the client's.
     expect(repo.created).toHaveLength(1);
-    expect(repo.created[0]?.totalCents).toBe(60_000 + QUOTE_FEES_CENTS);
+    expect(repo.created[0]?.totalCents).toBe(60_000 + quoteFeesCents(60_000));
   });
 
   it('409s ROOM_UNAVAILABLE when the pre-check finds the room sold out', async () => {

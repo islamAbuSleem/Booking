@@ -10,9 +10,9 @@ import {
 } from '../../prisma/availability.repository.js';
 import {
   AvailabilityService,
-  QUOTE_FEES_CENTS,
   QUOTE_HOLD_DURATION_MS,
   evaluateRoomAvailability,
+  quoteFeesCents,
   stayNights,
 } from './availability.service.js';
 import {
@@ -480,18 +480,21 @@ describe('AvailabilityService.hotelAvailability', () => {
 });
 
 describe('AvailabilityService.quote', () => {
-  it('prices a three-night stay from the per-night rate', async () => {
+  it('prices a three-night stay from the per-night rate plus the 10% service fee', async () => {
     const service = new AvailabilityService(seededRepository());
 
     const quote = await service.quote(quoteRequest());
 
+    // 3 nights x 200.00 = 600.00, plus 10% = 60.00 of fees.
     expect(quote).toMatchObject({
       nights: 3,
       subtotalCents: 60_000,
-      feesCents: QUOTE_FEES_CENTS,
-      totalCents: 60_000 + QUOTE_FEES_CENTS,
+      feesCents: 6_000,
+      totalCents: 66_000,
       currency: 'USD',
     });
+    expect(quote.feesCents).toBe(quoteFeesCents(quote.subtotalCents));
+    expect(quote.totalCents).toBe(quote.subtotalCents + quote.feesCents);
     expect(quote.breakdown).toEqual([
       { date: '2026-06-01', priceCents: 20_000 },
       { date: '2026-06-02', priceCents: 20_000 },

@@ -147,7 +147,7 @@ export const bookingSchema = z.object({
       'ISO 4217 code the booking was priced in. A historical label, not a key.',
     ),
   subtotalCents: z.int().describe('Integer cents for the stay, before fees.'),
-  feesCents: z.int().describe('Zero today; T20/T26 set the real fee schedule.'),
+  feesCents: z.int().describe('The 10% service fee on the stay, in integer cents.'),
   totalCents: z.int().describe('Always `subtotalCents + feesCents`.'),
   /** The property snapshot the T8 detail page renders; embedded so no second fetch. */
   hotel: bookingHotelSchema,
