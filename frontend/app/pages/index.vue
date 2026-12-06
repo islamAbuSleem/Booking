@@ -153,9 +153,9 @@ function subscribe(): void {
 <template>
   <div>
     <!-- Two-column split: the rule between the columns is the only divider. -->
-    <section class="mx-auto max-w-[1280px] px-6 pt-12 pb-20 lg:pt-16 lg:pb-28">
+    <section class="mx-auto max-w-[1280px] px-6 pt-12 pb-10 lg:pt-16 lg:pb-28">
       <div class="grid grid-cols-1 lg:grid-cols-12">
-        <div class="order-last flex flex-col justify-center py-10 lg:order-none lg:col-span-7 lg:py-0 lg:pr-10">
+        <div class="order-last flex flex-col justify-center pt-10 lg:order-none lg:col-span-7 lg:py-0 lg:pr-10">
           <p class="eyebrow">
             {{ $t('home.eyebrow') }}
           </p>
@@ -227,7 +227,7 @@ function subscribe(): void {
       </ul>
     </section>
 
-    <section class="mx-auto max-w-[1280px] px-6 py-20 lg:py-24">
+    <section class="mx-auto max-w-[1280px] px-6 py-12 lg:py-24">
       <p class="eyebrow">
         {{ $t('collections.eyebrow') }}
       </p>
