@@ -27,6 +27,49 @@ async function onLogout(): Promise<void> {
   await logout()
   await navigateTo('/')
 }
+
+const drawerOpen = ref(false)
+const drawerRef = ref<HTMLElement | null>(null)
+const drawerTrigger = ref<HTMLElement | null>(null)
+
+async function openDrawer(): Promise<void> {
+  drawerOpen.value = true
+  await nextTick()
+  drawerRef.value?.querySelector<HTMLElement>('a[href], button:not([disabled])')?.focus()
+}
+
+async function closeDrawer(): Promise<void> {
+  drawerOpen.value = false
+  await nextTick()
+  drawerTrigger.value?.focus()
+}
+
+/**
+ * Esc closes, Tab cycles inside the panel. Both matter only while focus is in the
+ * drawer, which is where `openDrawer` puts it.
+ */
+function onDrawerKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    void closeDrawer()
+    return
+  }
+  if (event.key !== 'Tab' || !drawerRef.value) return
+  const focusable = [
+    ...drawerRef.value.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+  ]
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  if (!first || !last) return
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  }
+  else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
 </script>
 
 <template>
@@ -63,7 +106,31 @@ async function onLogout(): Promise<void> {
           </NuxtLink>
         </nav>
 
-        <div class="flex items-center gap-5">
+        <div class="flex items-center gap-3 md:gap-5">
+          <button
+            ref="drawerTrigger"
+            type="button"
+            class="border-rule text-fg hover:border-fg flex h-10 w-10 items-center justify-center border md:hidden"
+            :aria-expanded="drawerOpen"
+            aria-controls="mobile-nav"
+            :aria-label="$t('nav.menu')"
+            @click="openDrawer"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M3 5h14M3 10h14M3 15h14"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+            </svg>
+          </button>
+
           <template v-if="isSignedIn">
             <NuxtLink
               to="/dashboard/host/new"
@@ -100,6 +167,66 @@ async function onLogout(): Promise<void> {
         </div>
       </div>
     </header>
+
+    <!-- Mobile nav: a modal drawer below md. Esc and Tab are handled while it is open. -->
+    <div
+      v-if="drawerOpen"
+      class="md:hidden"
+    >
+      <div
+        class="bg-surface-inv/50 fixed inset-0 z-40"
+        @click="closeDrawer"
+      />
+      <div
+        id="mobile-nav"
+        ref="drawerRef"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="$t('nav.menu')"
+        class="bg-bg border-rule fixed top-0 right-0 z-50 flex h-full w-80 max-w-[85vw] flex-col border-l p-6"
+        @keydown="onDrawerKeydown"
+      >
+        <div class="flex items-center justify-between">
+          <span class="font-display text-xl">{{ $t('common.brand') }}</span>
+          <button
+            type="button"
+            class="text-fg-muted hover:text-fg flex h-10 w-10 items-center justify-center"
+            :aria-label="$t('common.close')"
+            @click="closeDrawer"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M5 5l10 10M15 5L5 15"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <nav
+          class="mt-8 flex flex-col"
+          :aria-label="$t('nav.menu')"
+        >
+          <NuxtLink
+            v-for="item in nav"
+            :key="item.to"
+            :to="item.to"
+            class="border-rule text-fg-muted hover:text-fg border-b py-4 text-lg"
+            active-class="text-fg"
+            @click="closeDrawer"
+          >
+            {{ $t(item.label) }}
+          </NuxtLink>
+        </nav>
+      </div>
+    </div>
 
     <main
       id="main"
