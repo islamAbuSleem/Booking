@@ -64,7 +64,7 @@ const trustItems = [
   'bestPrice',
   'freeCancellation',
   'verifiedReviews',
-  'noBookingFees',
+  'transparentPricing',
 ] as const
 
 /**
@@ -353,56 +353,62 @@ function subscribe(): void {
           {{ $t('newsletter.heading') }}
         </h2>
 
-        <form
-          v-if="!subscribed"
-          class="flex flex-col gap-3"
-          novalidate
-          @submit.prevent="subscribe"
-        >
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
-            <div class="flex-1">
-              <label
-                for="newsletter-email"
-                class="text-label text-fg-muted uppercase"
+        <div>
+          <form
+            v-if="!subscribed"
+            class="flex flex-col gap-3"
+            novalidate
+            @submit.prevent="subscribe"
+          >
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+              <div class="flex-1">
+                <label
+                  for="newsletter-email"
+                  class="text-label text-fg-muted uppercase"
+                >
+                  {{ $t('newsletter.emailLabel') }}
+                </label>
+                <input
+                  id="newsletter-email"
+                  v-model="newsletterEmail"
+                  type="email"
+                  :placeholder="$t('newsletter.emailPlaceholder')"
+                  :aria-invalid="newsletterError"
+                  :aria-describedby="newsletterError ? 'newsletter-error' : undefined"
+                  class="text-fg-inv placeholder:text-fg-subtle mt-2 w-full border-b bg-transparent pb-2 text-sm focus:outline-none"
+                  :class="newsletterError ? 'border-danger' : 'border-rule focus:border-fg-inv'"
+                >
+              </div>
+              <button
+                type="submit"
+                class="btn-pill shrink-0 text-sm font-medium"
               >
-                {{ $t('newsletter.emailLabel') }}
-              </label>
-              <input
-                id="newsletter-email"
-                v-model="newsletterEmail"
-                type="email"
-                :placeholder="$t('newsletter.emailPlaceholder')"
-                :aria-invalid="newsletterError"
-                :aria-describedby="newsletterError ? 'newsletter-error' : undefined"
-                class="text-fg-inv placeholder:text-fg-subtle mt-2 w-full border-b bg-transparent pb-2 text-sm focus:outline-none"
-                :class="newsletterError ? 'border-danger' : 'border-rule focus:border-fg-inv'"
-              >
+                {{ $t('newsletter.subscribe') }}
+              </button>
             </div>
-            <button
-              type="submit"
-              class="btn-pill shrink-0 text-sm font-medium"
+
+            <p
+              v-if="newsletterError"
+              id="newsletter-error"
+              role="alert"
+              class="text-danger-wash text-sm"
             >
-              {{ $t('newsletter.subscribe') }}
-            </button>
-          </div>
+              {{ $t('newsletter.invalid') }}
+            </p>
+          </form>
 
           <p
-            v-if="newsletterError"
-            id="newsletter-error"
-            role="alert"
-            class="text-danger-wash text-sm"
+            v-else
+            role="status"
+            class="text-fg-inv"
           >
-            {{ $t('newsletter.invalid') }}
+            {{ $t('newsletter.thanks') }}
           </p>
-        </form>
 
-        <p
-          v-else
-          role="status"
-          class="text-fg-inv"
-        >
-          {{ $t('newsletter.thanks') }}
-        </p>
+          <p class="text-fg-muted mt-3 text-xs">
+            {{ $t('newsletter.demoNote') }}
+          </p>
+        </div>
       </div>
     </section>
   </div>

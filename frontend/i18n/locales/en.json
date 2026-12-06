@@ -41,13 +41,13 @@
     "submit": "Search",
     "invalidRange": "Check-out must be after check-in",
     "useMyLocation": "Use my location",
-    "freeCancellationNote": "Free cancellation on most stays · No booking fees"
+    "freeCancellationNote": "Free cancellation on most stays · Transparent pricing"
   },
   "home": {
     "eyebrow": "The travel guide to stay in",
     "title": "Find a place {accent} about",
     "titleAccent": "worth writing home",
-    "subtitle": "Hand-picked hotels, reviewed by people who actually slept there. Book direct, no hidden fees.",
+    "subtitle": "Hand-picked hotels, reviewed by people who actually slept there. Book direct, with a clear total.",
     "editorsPick": "Editor’s pick",
     "featured": "Featured stays",
     "featuredHint": "Examined for provenance, proportion, and location",
@@ -62,7 +62,7 @@
     "bestPrice": "Best-price guarantee",
     "freeCancellation": "Free cancellation on most stays",
     "verifiedReviews": "Verified guest reviews",
-    "noBookingFees": "No booking fees"
+    "transparentPricing": "Transparent pricing"
   },
   "collections": {
     "eyebrow": "Collections",
@@ -76,7 +76,7 @@
     "reviewedTitle": "Reviewed in person",
     "reviewedBody": "Every listing has a written verdict, not a star average.",
     "pricesTitle": "Prices that stay put",
-    "pricesBody": "The price you see includes taxes and fees.",
+    "pricesBody": "A clear total before you pay, including the 10% service fee.",
     "flexibleTitle": "Flexible by default",
     "flexibleBody": "Free cancellation on most stays."
   },
@@ -86,7 +86,8 @@
     "emailPlaceholder": "you{'@'}example.com",
     "subscribe": "Subscribe",
     "invalid": "Enter a valid email address.",
-    "thanks": "Thank you — one good hotel is on its way."
+    "thanks": "Thank you! This is a demo, so no email was stored and nothing will be sent.",
+    "demoNote": "Demo only: no email is stored"
   },
   "footer": {
     "stays": "Stays",
