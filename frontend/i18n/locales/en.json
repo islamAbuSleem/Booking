@@ -355,7 +355,7 @@
     "password": "Password",
     "fullName": "Full name",
     "passwordHint": "At least 8 characters.",
-    "emailInvalid": "Enter an email address in the form name@example.com.",
+    "emailInvalid": "Enter an email address in the form name{'@'}example.com.",
     "passwordRequired": "Enter your password.",
     "passwordTooShort": "Passwords run at least 8 characters.",
     "nameTooShort": "Enter your full name.",
