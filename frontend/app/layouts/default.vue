@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const route = useRoute()
 const { current: user, isSignedIn, isHost, logout } = useAuth()
 
 const nav = computed(() => [
@@ -102,7 +101,7 @@ async function onLogout(): Promise<void> {
           {{ $t('common.brand') }}
         </div>
         <p class="text-fg-inv mt-2 text-sm">
-          {{ $t('common.brandSince') }} · {{ route.path }}
+          {{ $t('common.brandSince') }}
         </p>
       </div>
     </footer>

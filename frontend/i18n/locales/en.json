@@ -54,7 +54,9 @@
     "browseAll": "Browse all stays",
     "destinations": "Autumn escapes",
     "destinationsHint": "Regions selected for temperate light, harvested tables, and uncrowded architectural walks during the shoulder months",
-    "nights": "nights"
+    "nights": "nights",
+    "recentlyReviewedEyebrow": "Featured stays",
+    "recentlyReviewed": "Recently reviewed"
   },
   "trust": {
     "bestPrice": "Best-price guarantee",
@@ -79,6 +81,8 @@
     "night": "{count} night",
     "reviews": "reviews",
     "review": "review",
+    "ratingCount": "({count})",
+    "perNightShort": "/ night",
     "amenities": "Amenities",
     "amenitiesMore": "+{count} more",
     "rooms": "Rooms",

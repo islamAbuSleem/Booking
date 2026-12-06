@@ -4,7 +4,10 @@ import { formatRating, usd, wholeNumber } from '~/utils/format'
 import { isUuid } from '~/utils/validation'
 import type { ApiHotelCard } from '~/utils/api'
 
-const props = defineProps<{ hotel: ApiHotelCard }>()
+const props = defineProps<{ hotel: ApiHotelCard, variant?: 'default' | 'recent' }>()
+
+/** `recent` is the denser 4-up card on the home page; `default` is the listing card. */
+const isRecent = computed(() => props.variant === 'recent')
 
 /** Three amenities then a count. Never more — a card is a summary, not a list. */
 const MAX_AMENITIES = 3
@@ -25,8 +28,14 @@ const priceLabel = computed(() =>
   props.hotel.priceFrom === null ? '—' : usd(props.hotel.priceFrom.amountCents),
 )
 
+/**
+ * Null when there is nothing to show. A count of zero means no reviews, so the card
+ * hides the whole line instead of printing an em-dash next to the word "reviews".
+ */
 const ratingLabel = computed(() =>
-  props.hotel.rating.average === null ? '—' : formatRating(props.hotel.rating.average),
+  props.hotel.rating.average === null || props.hotel.rating.totalReviews === 0
+    ? null
+    : formatRating(props.hotel.rating.average),
 )
 
 /**
@@ -67,7 +76,10 @@ const canFavorite = computed(() => isUuid(props.hotel.id))
       :to="`/hotels/${hotel.slug}`"
       class="flex h-full flex-col"
     >
-      <div class="border-rule relative aspect-[3/2] overflow-hidden border-b">
+      <div
+        class="border-rule relative overflow-hidden"
+        :class="isRecent ? 'aspect-[4/5] border' : 'aspect-[3/2] border-b'"
+      >
         <img
           v-if="cover"
           :src="cover.url"
@@ -81,13 +93,31 @@ const canFavorite = computed(() => isUuid(props.hotel.id))
       </div>
 
       <div class="flex flex-1 flex-col gap-2 p-5">
-        <p class="text-fg-muted text-label uppercase">
+        <p
+          v-if="!isRecent"
+          class="text-fg-muted text-label uppercase"
+        >
           {{ hotel.city }}, {{ hotel.country }}
         </p>
 
-        <h3 class="font-display text-display-m">{{ hotel.name }}</h3>
+        <h3
+          class="font-display"
+          :class="isRecent ? 'text-[22px] leading-tight' : 'text-display-m'"
+        >
+          {{ hotel.name }}
+        </h3>
 
-        <ul class="text-fg-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+        <p
+          v-if="isRecent"
+          class="text-fg-muted text-sm"
+        >
+          {{ hotel.city }}, {{ hotel.country }}
+        </p>
+
+        <ul
+          v-if="!isRecent"
+          class="text-fg-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-sm"
+        >
           <li
             v-for="name in visibleAmenities"
             :key="name"
@@ -101,16 +131,29 @@ const canFavorite = computed(() => isUuid(props.hotel.id))
         </ul>
 
         <div class="mt-auto flex items-end justify-between gap-4 pt-3">
-          <p class="flex items-baseline gap-1.5 text-sm">
+          <p
+            v-if="ratingLabel"
+            class="flex items-baseline gap-1.5"
+          >
             <span class="tabular text-lg font-semibold">{{ ratingLabel }}</span>
-            <span class="text-fg-muted">
-              {{ $t('hotel.reviews', { count: wholeNumber(hotel.rating.totalReviews) }) }}
+            <span class="text-fg-muted text-sm">
+              {{ $t('hotel.ratingCount', { count: wholeNumber(hotel.rating.totalReviews) }) }}
             </span>
           </p>
 
           <p class="flex items-baseline gap-1.5">
-            <span class="tabular text-lg font-semibold">{{ priceLabel }}</span>
-            <span class="text-fg-muted text-sm">{{ $t('hotel.perNight') }}</span>
+            <span
+              class="tabular text-lg"
+              :class="isRecent ? 'font-bold' : 'font-semibold'"
+            >{{ priceLabel }}</span>
+            <span
+              v-if="isRecent"
+              class="text-fg-muted font-mono text-sm"
+            >{{ $t('hotel.perNightShort') }}</span>
+            <span
+              v-else
+              class="text-fg-muted text-sm"
+            >{{ $t('hotel.perNight') }}</span>
           </p>
         </div>
       </div>

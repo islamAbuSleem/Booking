@@ -81,6 +81,16 @@ const collections = computed(() =>
     image: cards.value?.[index]?.coverImage ?? null,
   })),
 )
+
+/**
+ * The four most-reviewed stays, standing in for "recently" until the API carries review
+ * dates. A card with no reviews sorts last and hides its rating line.
+ */
+const recentlyReviewed = computed(() =>
+  [...(cards.value ?? [])]
+    .sort((a, b) => b.rating.totalReviews - a.rating.totalReviews)
+    .slice(0, 4),
+)
 </script>
 
 <template>
@@ -204,6 +214,24 @@ const collections = computed(() =>
             </p>
           </div>
         </NuxtLink>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1280px] px-6 pb-24">
+      <p class="eyebrow">
+        {{ $t('home.recentlyReviewedEyebrow') }}
+      </p>
+      <h2 class="font-display text-display-l mt-3">
+        {{ $t('home.recentlyReviewed') }}
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <HotelCard
+          v-for="hotel in recentlyReviewed"
+          :key="hotel.id"
+          :hotel="hotel"
+          variant="recent"
+        />
       </div>
     </section>
 
