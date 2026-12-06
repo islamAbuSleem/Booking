@@ -17,7 +17,7 @@ import {
 import { DEFAULT_CURRENCY } from '../../prisma/hotels.repository.js';
 import {
   evaluateRoomAvailability,
-  QUOTE_FEES_CENTS,
+  quoteFeesCents,
   stayNights,
 } from './availability.service.js';
 import {
@@ -125,6 +125,7 @@ export class BookingsService {
     }
 
     const subtotalCents = price.amountCents * nights.length;
+    const feesCents = quoteFeesCents(subtotalCents);
     const record = await this.bookings.createPending({
       guestId: callerId,
       roomId: room.id,
@@ -133,8 +134,8 @@ export class BookingsService {
       guests: request.guests,
       currency: price.currency,
       subtotalCents,
-      feesCents: QUOTE_FEES_CENTS,
-      totalCents: subtotalCents + QUOTE_FEES_CENTS,
+      feesCents,
+      totalCents: subtotalCents + feesCents,
     });
 
     this.logger.log(

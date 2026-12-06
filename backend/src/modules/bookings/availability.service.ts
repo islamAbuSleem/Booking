@@ -35,11 +35,19 @@ import type {
  */
 
 /**
- * T18 has no fee schedule (context/build-plan.md says so explicitly), so this is the single
- * place a fee is defined and it is zero. T20/T26 set the real rule here; nothing above this
- * constant changes, and `totalCents` stays `subtotalCents + feesCents` whatever it becomes.
+ * The service fee added to every quote: 10% of the stay subtotal, rounded to whole cents.
+ *
+ * This is the single place the fee is defined. The quote endpoint and the booking snapshot
+ * both call `quoteFeesCents()`, so the number the guest sees and the amount sent to Stripe
+ * cannot drift. No tax rate is configured in this codebase, so the fee is the only thing
+ * added to the nightly rate.
  */
-export const QUOTE_FEES_CENTS = 0;
+export const SERVICE_FEE_RATE = 0.1;
+
+/** The fee for a stay, in integer cents. Rounded, because money is never a float. */
+export function quoteFeesCents(subtotalCents: number): number {
+  return Math.round(subtotalCents * SERVICE_FEE_RATE);
+}
 
 /**
  * How long a quoted price is good for, i.e. the window T20 has to write the `PENDING`
@@ -202,13 +210,14 @@ export class AvailabilityService {
     );
 
     const subtotalCents = price.amountCents * nights.length;
+    const feesCents = quoteFeesCents(subtotalCents);
     return {
       nights: nights.length,
       subtotalCents,
-      feesCents: QUOTE_FEES_CENTS,
+      feesCents,
       // The invariant T20 snapshots into `bookings.total_cents`, so it is written once here
       // rather than recomputed by whoever reads the quote.
-      totalCents: subtotalCents + QUOTE_FEES_CENTS,
+      totalCents: subtotalCents + feesCents,
       currency: price.currency,
       breakdown: nights.map((night) => ({
         date: night,

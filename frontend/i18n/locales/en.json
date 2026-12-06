@@ -124,7 +124,7 @@
     "cancellation": "Free cancellation until 24 hours before check-in",
     "pendingNotice": "This listing is still under review. Rates shown are not bookable yet.",
     "roomsHeading": "Rooms",
-    "roomsHint": "Rates are per night. Taxes and a 10% service fee are added when you choose dates.",
+    "roomsHint": "Rates are per night. A 10% service fee is added when you choose dates.",
     "bedType": "{bed} bed",
     "inventory": "{count} rooms at this rate",
     "inventoryOne": "1 room at this rate",

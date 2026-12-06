@@ -400,8 +400,8 @@ describe('Bookings API (e2e)', () => {
           guestsCount: 2,
           currency: 'USD',
           subtotalCents: 60_000,
-          feesCents: 0,
-          totalCents: 60_000,
+          feesCents: 6_000,
+          totalCents: 66_000,
           hotel: HOTEL,
           room: { name: 'Deluxe King' },
           createdAt: expect.stringMatching(
@@ -423,7 +423,7 @@ describe('Bookings API (e2e)', () => {
         })
         .expect(201);
 
-      expect(response.body.data.totalCents).toBe(60_000);
+      expect(response.body.data.totalCents).toBe(66_000);
       expect(response.body.data.subtotalCents).toBe(60_000);
     });
 
